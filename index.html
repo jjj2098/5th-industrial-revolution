@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>증기에서 공감까지 — 산업혁명 250년</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0d1220; --bg2:#151c30; --ink:#eef1f8; --sub:#a9b2c8; --line:rgba(255,255,255,.12);
+  --e1:#d98a45; --e2:#f2c230; --e3:#36c2d6; --e4:#9b74f7; --e5:#3fcf95;
+  --accent:#36c2d6;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{
+  font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;
+  background:var(--bg);color:var(--ink);transition:background 1s;
+}
+body::before{
+  content:"";position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle at 80% 15%, color-mix(in srgb,var(--accent) 28%,transparent), transparent 55%),
+             radial-gradient(circle at 10% 90%, color-mix(in srgb,var(--accent) 14%,transparent), transparent 50%);
+  transition:background 1s;
+}
+.serif{font-family:"Gowun Batang","Batang",serif}
+
+/* ===== 슬라이드 ===== */
+.deck{position:relative;z-index:1;height:100%}
+.slide{
+  position:absolute;inset:0;padding:clamp(24px,4vw,56px) clamp(16px,5vw,72px) 110px;
+  display:flex;flex-direction:column;justify-content:flex-start;
+  opacity:0;visibility:hidden;transform:translateX(40px);
+  transition:opacity .55s, transform .55s, visibility .55s;overflow-y:auto;
+}
+.slide.active{opacity:1;visibility:visible;transform:none}
+.slide::before,.slide::after{content:"";flex:1 0 0;min-height:0}
+.slide.prev{transform:translateX(-40px)}
+.wrap{max-width:1240px;width:100%;margin:0 auto}
+h1{font-size:clamp(34px,6vw,76px);font-weight:900;line-height:1.15;letter-spacing:-1px}
+h2{font-size:clamp(26px,3.6vw,46px);font-weight:900;line-height:1.2;letter-spacing:-.5px;margin-bottom:10px}
+h3{font-size:clamp(18px,1.8vw,24px);font-weight:700;margin-bottom:8px}
+p,li{font-size:clamp(15px,1.35vw,19px);line-height:1.75;color:var(--sub)}
+.kicker{display:inline-block;font-size:clamp(13px,1.1vw,15px);font-weight:700;letter-spacing:3px;color:var(--accent);margin-bottom:14px}
+.lead{font-size:clamp(17px,1.8vw,24px);color:var(--ink);line-height:1.6}
+b,strong{color:var(--ink)}
+
+/* ===== 표지 ===== */
+.cover-icons{display:flex;gap:clamp(10px,2vw,26px);margin:34px 0 28px;flex-wrap:wrap}
+.cover-icons span{
+  width:clamp(54px,7vw,84px);height:clamp(54px,7vw,84px);border-radius:22px;
+  display:grid;place-items:center;font-weight:900;font-size:clamp(18px,2.2vw,28px);
+  border:2px solid currentColor;animation:rise 3s ease-in-out infinite;
+}
+.cover-icons span:nth-child(2){animation-delay:.3s}.cover-icons span:nth-child(3){animation-delay:.6s}
+.cover-icons span:nth-child(4){animation-delay:.9s}.cover-icons span:nth-child(5){animation-delay:1.2s;border-style:dashed}
+@keyframes rise{50%{transform:translateY(-8px)}}
+.cover-meta{margin-top:30px;display:flex;gap:18px;flex-wrap:wrap;color:var(--sub);font-size:15px}
+.cover-meta span{padding:8px 16px;border:1px solid var(--line);border-radius:999px}
+.hint{margin-top:22px;font-size:14px;color:var(--sub);opacity:.8}
+
+/* ===== 한눈에 보기 ===== */
+.tl{position:relative;margin:40px 0 26px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.tl::before{content:"";position:absolute;left:4%;right:4%;top:38px;height:4px;border-radius:4px;
+  background:linear-gradient(90deg,var(--e1),var(--e2),var(--e3),var(--e4),var(--e5))}
+.node{position:relative;text-align:center;cursor:pointer;background:none;border:0;color:inherit;font:inherit;padding:0 4px}
+.node .dot{width:78px;height:78px;margin:0 auto 14px;border-radius:50%;background:var(--bg2);
+  border:4px solid var(--c);display:grid;place-items:center;font-weight:900;font-size:24px;color:var(--c);
+  transition:transform .3s, box-shadow .3s}
+.node:hover .dot{transform:scale(1.1);box-shadow:0 0 30px var(--c)}
+.node.future .dot{border-style:dashed}
+.node .yr{font-size:14px;color:var(--sub)}
+.node .nm{font-weight:700;font-size:clamp(14px,1.3vw,18px);margin:4px 0}
+.node .one{font-size:clamp(12px,1.1vw,15px);color:var(--sub);line-height:1.5}
+
+.machine{background:var(--bg2);border:1px solid var(--line);border-radius:22px;padding:22px 26px}
+.machine-top{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px}
+.machine-year{font-size:clamp(36px,4.5vw,60px);font-weight:900;font-variant-numeric:tabular-nums}
+.machine-era{font-weight:700;padding:6px 14px;border-radius:999px;font-size:15px}
+input[type=range]{width:100%;margin:14px 0 8px;accent-color:var(--accent);height:28px;cursor:pointer}
+.machine-ev{min-height:56px;color:var(--ink);font-size:clamp(15px,1.4vw,19px)}
+.machine-ev small{display:block;color:var(--sub);font-size:14px;margin-top:4px}
+.pins{display:flex;justify-content:space-between;font-size:12px;color:var(--sub)}
+
+/* ===== 시대 슬라이드 ===== */
+.era-grid{display:grid;grid-template-columns:minmax(260px,.85fr) 1.4fr;gap:clamp(20px,3vw,48px);align-items:start}
+.era-num{font-size:clamp(70px,10vw,140px);font-weight:900;line-height:.9;color:var(--c);
+  -webkit-text-stroke:0;letter-spacing:-4px}
+.era-num sup{font-size:.3em;letter-spacing:0;vertical-align:top;margin-left:6px}
+.era-years{font-size:15px;color:var(--sub);margin:10px 0 4px}
+.era-name{font-size:clamp(26px,3.2vw,42px);font-weight:900;margin-bottom:14px}
+.metaphor{font-size:clamp(17px,1.7vw,22px);color:var(--ink);border-left:4px solid var(--c);padding:4px 0 4px 16px;margin:14px 0 18px;line-height:1.6}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font-size:14px;padding:6px 12px;border-radius:999px;border:1px solid var(--c);color:var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.icon{width:clamp(90px,11vw,140px);height:auto;margin-bottom:6px}
+.spin{transform-origin:50% 50%;animation:spin 9s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.flash{animation:flash 2.4s ease-in-out infinite}@keyframes flash{50%{opacity:.35}}
+.pulse{animation:pulse 2.2s ease-in-out infinite;transform-origin:center}@keyframes pulse{50%{transform:scale(1.15)}}
+
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+.tab{font:inherit;font-size:clamp(14px,1.2vw,16px);font-weight:700;padding:10px 16px;border-radius:12px;cursor:pointer;
+  border:1px solid var(--line);background:transparent;color:var(--sub);transition:.25s}
+.tab:hover{color:var(--ink)}
+.tab.on{background:var(--c);border-color:var(--c);color:#111}
+.panel{display:none;background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:clamp(18px,2.2vw,30px);min-height:260px;animation:fade .4s}
+.panel.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}}
+.panel ul{padding-left:20px}
+.panel li{margin-bottom:6px}
+.diary{font-family:"Gowun Batang",serif;font-size:clamp(16px,1.55vw,21px);line-height:1.95;color:var(--ink)}
+.diary .where{display:block;font-family:"Noto Sans KR",sans-serif;font-size:14px;color:var(--c);font-weight:700;margin-bottom:10px;letter-spacing:1px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.box h4{font-size:15px;margin-bottom:8px}
+.box.gone h4{color:#ff8a8a}.box.born h4{color:#7ee2b0}
+.events{display:flex;gap:10px;margin-top:22px;overflow-x:auto;padding-bottom:6px}
+.ev{flex:1 0 150px;border-top:3px solid var(--c);padding-top:10px}
+.ev b{display:block;color:var(--c);font-size:16px}
+.ev span{font-size:14px;color:var(--sub);line-height:1.5}
+.badge{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:999px;background:var(--c);color:#111;margin-left:8px;vertical-align:middle;letter-spacing:0}
+.caution{margin-top:14px;font-size:14px;color:var(--sub);border:1px dashed var(--line);border-radius:12px;padding:10px 14px}
+
+/* ===== 비교표 ===== */
+.tbl-wrap{overflow-x:auto;border-radius:18px;border:1px solid var(--line);margin-top:22px}
+table{width:100%;border-collapse:collapse;min-width:820px;background:var(--bg2)}
+th,td{padding:14px 14px;text-align:left;font-size:clamp(13px,1.15vw,16px);border-bottom:1px solid var(--line);vertical-align:top;line-height:1.55}
+thead th{font-size:clamp(14px,1.25vw,17px);color:#111}
+tbody th{color:var(--sub);font-weight:700;white-space:nowrap;width:130px}
+td{color:var(--ink)}
+tr.hl td{font-weight:700}
+
+/* ===== 패턴 ===== */
+.pat{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:20px;padding:22px}
+.card .n{font-size:40px;font-weight:900;color:var(--accent);line-height:1}
+.bars{margin-top:12px}
+.bar{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:14px;color:var(--sub)}
+.bar i{display:block;height:14px;border-radius:7px;background:var(--accent);width:0;transition:width 1.4s cubic-bezier(.2,.8,.2,1)}
+.bar label{width:64px;flex:none}
+.bar em{font-style:normal;color:var(--ink);font-weight:700;white-space:nowrap}
+.chain{display:flex;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px;font-size:14px}
+.chain span{padding:5px 10px;border-radius:8px;background:rgba(255,255,255,.06);color:var(--ink)}
+.chain i{font-style:normal;color:var(--accent)}
+
+/* ===== 간격 단축 ===== */
+.gaps{margin-top:14px;display:grid;gap:8px}
+.gap{display:grid;grid-template-columns:110px 1fr 190px;align-items:center;gap:14px}
+.gl{font-size:clamp(14px,1.3vw,17px);color:var(--sub)}
+.gt{height:20px;background:rgba(255,255,255,.05);border-radius:10px;overflow:hidden}
+.gt i{display:block;height:100%;width:0;border-radius:10px;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
+.gap:nth-child(2) .gt i{transition-delay:.25s}.gap:nth-child(3) .gt i{transition-delay:.5s}.gap:nth-child(4) .gt i{transition-delay:.75s}
+.gv{font-size:clamp(17px,1.7vw,23px);font-weight:900;color:var(--ink);white-space:nowrap}
+.gv small{display:inline;margin-left:6px;font-size:12px;font-weight:500;color:var(--sub)}
+.life{position:relative;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:12px 18px 8px 128px;margin-top:8px}
+.axis{position:relative;height:18px;font-size:11px;color:var(--sub);margin-right:150px}
+.axis span{position:absolute;transform:translateX(-50%)}
+.eraband{position:relative;height:10px;margin:4px 150px 12px 0;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.05)}
+.eraband i{position:absolute;top:0;bottom:0}
+.lrow{position:relative;display:flex;align-items:center;height:28px}
+.lrow .who{position:absolute;left:-112px;width:104px;font-size:13px;color:var(--sub);white-space:nowrap}
+.lrow .who small{margin-left:4px;font-size:11px;color:var(--accent)}
+.lt{position:relative;flex:1;height:14px;margin-right:150px}
+.lt i{position:absolute;top:0;bottom:0;border-radius:7px;background:rgba(255,255,255,.55);transform:scaleX(0);transform-origin:left;transition:transform 1.2s .9s}
+.lrow.me .lt i{background:var(--e5);box-shadow:0 0 14px var(--e5)}
+.lrow .cnt{position:absolute;right:0;width:140px;font-size:12px;color:var(--sub);white-space:nowrap}
+.lrow .cnt b{font-size:15px;color:var(--ink);margin-right:5px}
+#gapSlide.active .lt i{transform:scaleX(1)}
+@media (max-width:860px){.gap{grid-template-columns:70px 1fr 90px}.life{padding-left:96px}.lrow .who{left:-86px;width:80px}}
+
+/* ===== 학부모 ===== */
+.powers{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin:22px 0}
+.power{perspective:900px;height:200px;cursor:pointer}
+.power-in{position:relative;width:100%;height:100%;transition:transform .7s;transform-style:preserve-3d}
+.power.flip .power-in{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;border-radius:18px;padding:18px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center}
+.front{background:var(--bg2);border:1px solid var(--line);align-items:center;text-align:center}
+.front .em{font-size:40px;margin-bottom:10px}
+.front b{font-size:clamp(15px,1.4vw,19px)}
+.front small{color:var(--sub);font-size:12px;margin-top:8px}
+.back{transform:rotateY(180deg);background:var(--accent);color:#111}
+.back p{color:#111;font-size:clamp(13px,1.15vw,15px);line-height:1.6}
+.home{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.home .card{padding:18px}
+.home h4{font-size:16px;margin-bottom:6px;color:var(--accent)}
+.home p{font-size:clamp(13px,1.15vw,15px)}
+
+/* ===== 마무리 ===== */
+.qs{display:grid;gap:14px;margin:26px 0}
+.q{display:flex;gap:18px;align-items:center;background:var(--bg2);border:1px solid var(--line);border-radius:18px;padding:18px 22px;
+  opacity:0;transform:translateY(16px);transition:.6s}
+.slide.active .q{opacity:1;transform:none}
+.slide.active .q:nth-child(2){transition-delay:.25s}.slide.active .q:nth-child(3){transition-delay:.5s}
+.q .n{font-size:34px;font-weight:900;color:var(--accent);flex:none}
+.q p{color:var(--ink);font-size:clamp(17px,1.7vw,23px)}
+.sign{margin-top:12px;color:var(--sub)}
+
+/* ===== 하단 내비 ===== */
+.nav{position:fixed;left:0;right:0;bottom:0;z-index:5;padding:12px clamp(12px,3vw,40px) 14px;
+  background:linear-gradient(transparent,rgba(8,11,20,.95) 40%)}
+.track{display:flex;gap:4px;align-items:stretch}
+.track button{flex:1;min-width:0;font:inherit;font-size:12px;color:var(--sub);background:none;border:0;cursor:pointer;
+  border-top:4px solid rgba(255,255,255,.14);padding-top:7px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:.3s}
+.track button.done{border-top-color:color-mix(in srgb,var(--accent) 55%,transparent)}
+.track button.on{border-top-color:var(--accent);color:var(--ink);font-weight:700}
+.ctrl{display:flex;justify-content:space-between;align-items:center;margin-top:8px;font-size:13px;color:var(--sub)}
+.ctrl .btns{display:flex;gap:6px}
+.ctrl button{font:inherit;font-size:13px;color:var(--ink);background:rgba(255,255,255,.08);border:1px solid var(--line);
+  border-radius:10px;padding:6px 12px;cursor:pointer}
+.ctrl button:hover{background:rgba(255,255,255,.16)}
+
+/* ===== 발표자 메모 ===== */
+.note{display:none;position:fixed;right:16px;top:16px;width:min(360px,90vw);z-index:6;background:#fffbe6;color:#3a3000;
+  border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.65;box-shadow:0 10px 40px rgba(0,0,0,.5)}
+.note::before{content:"발표자 메모 (N 키로 숨김)";display:block;font-weight:700;font-size:12px;color:#8a6d00;margin-bottom:6px}
+body.notes .slide.active .note{display:block}
+
+@media (max-width:860px){
+  .era-grid,.two,.pat,.home{grid-template-columns:1fr}
+  .powers{grid-template-columns:repeat(2,1fr)}
+  .tl{grid-template-columns:repeat(5,minmax(0,1fr))}
+  .node .dot{width:52px;height:52px;font-size:17px}.tl::before{top:25px}
+  .node .one{display:none}
+  .track button{font-size:0}
+}
+@media print{.nav,.note{display:none!important}}
+</style>
+</head>
+<body>
+
+<div class="deck" id="deck">
+
+<!-- 0. 표지 -->
+<section class="slide" data-title="표지" data-accent="#36c2d6">
+  <div class="wrap">
+    <span class="kicker">학부모 설명회 · 미래 사회와 우리 아이</span>
+    <h1 class="serif">증기에서 공감까지,<br>산업혁명 250년과<br>우리 아이의 다음 장</h1>
+    <div class="cover-icons">
+      <span style="color:var(--e1)">1차</span><span style="color:var(--e2)">2차</span><span style="color:var(--e3)">3차</span><span style="color:var(--e4)">4차</span><span style="color:var(--e5)">5차</span>
+    </div>
+    <p class="lead">기계가 <b>근육</b>을, 전기가 <b>속도</b>를, 컴퓨터가 <b>계산</b>을, AI가 <b>판단</b>을 바꾸었습니다.<br>그다음에 남는 것은 무엇일까요?</p>
+    <div class="cover-meta"><span>성도고등학교 진로진학상담부</span><span>약 30분</span></div>
+    <p class="hint">← → 방향키 또는 스페이스로 넘기기 · F 전체화면 · N 발표자 메모</p>
+  </div>
+  <aside class="note">인사 후 질문으로 시작: "부모님이 고등학생일 때 휴대폰이 있었던 분?" 손을 들게 하면 3차 산업혁명 세대임을 자연스럽게 연결할 수 있습니다.</aside>
+</section>
+
+<!-- 1. 한눈에 -->
+<section class="slide" data-title="한눈에 보기" data-accent="#36c2d6">
+  <div class="wrap">
+    <span class="kicker">TIMELINE</span>
+    <h2>250년을 한 줄로 펼치면</h2>
+    <p>원을 누르면 해당 시대로 이동합니다. 아래 시간 여행 막대를 움직여 보세요.</p>
+    <div class="tl">
+      <button class="node" style="--c:var(--e1)" data-go="3"><div class="dot">1</div><div class="yr">1760년대~</div><div class="nm">기계화</div><div class="one">증기가 근육을 대신하다</div></button>
+      <button class="node" style="--c:var(--e2)" data-go="4"><div class="dot">2</div><div class="yr">1870년대~</div><div class="nm">대량생산</div><div class="one">전기가 공장을 밝히다</div></button>
+      <button class="node" style="--c:var(--e3)" data-go="5"><div class="dot">3</div><div class="yr">1969년~</div><div class="nm">정보화</div><div class="one">컴퓨터가 계산을 맡다</div></button>
+      <button class="node" style="--c:var(--e4)" data-go="6"><div class="dot">4</div><div class="yr">2010년대~</div><div class="nm">지능화</div><div class="one">AI가 판단을 돕다</div></button>
+      <button class="node future" style="--c:var(--e5)" data-go="7"><div class="dot">5</div><div class="yr">2030년대~ (전망)</div><div class="nm">인간 중심</div><div class="one">사람과 지구를 향하다</div></button>
+    </div>
+    <div class="machine">
+      <div class="machine-top">
+        <div class="machine-year" id="tmYear">1995</div>
+        <div class="machine-era" id="tmEra">3차 산업혁명</div>
+      </div>
+      <input type="range" id="tmRange" min="1760" max="2050" value="1995" aria-label="연도 선택">
+      <div class="pins"><span>1760</span><span>1850</span><span>1950</span><span>2000</span><span>2050</span></div>
+      <div class="machine-ev" id="tmEv"></div>
+    </div>
+  </div>
+  <aside class="note">막대를 1995년 근처(부모님의 학창 시절)와 2040년(우리 아이가 서른 살쯤)으로 옮겨 보여 주면 반응이 좋습니다.</aside>
+</section>
+
+<!-- 1-2. 간격 단축 -->
+<section class="slide" data-title="빨라지는 혁명" data-accent="#f2c230" id="gapSlide">
+  <div class="wrap">
+    <span class="kicker">ACCELERATION</span>
+    <h2 style="font-size:clamp(24px,3vw,38px)">혁명과 혁명 사이, 간격이 줄어들고 있다</h2>
+    <p>다음 혁명이 오기까지 걸린 시간을 같은 비율의 막대로 나타냈습니다. 시작 연도는 학자마다 조금씩 다르게 봅니다.</p>
+
+    <div class="gaps">
+      <div class="gap"><div class="gl"><b style="color:var(--e1)">1차</b> → <b style="color:var(--e2)">2차</b></div><div class="gt"><i data-w="100" style="background:linear-gradient(90deg,var(--e1),var(--e2))"></i></div><div class="gv">약 110년</div></div>
+      <div class="gap"><div class="gl"><b style="color:var(--e2)">2차</b> → <b style="color:var(--e3)">3차</b></div><div class="gt"><i data-w="90" style="background:linear-gradient(90deg,var(--e2),var(--e3))"></i></div><div class="gv">약 100년</div></div>
+      <div class="gap"><div class="gl"><b style="color:var(--e3)">3차</b> → <b style="color:var(--e4)">4차</b></div><div class="gt"><i data-w="41" style="background:linear-gradient(90deg,var(--e3),var(--e4))"></i></div><div class="gv">약 45년</div></div>
+      <div class="gap future"><div class="gl"><b style="color:var(--e4)">4차</b> → <b style="color:var(--e5)">5차</b></div><div class="gt"><i data-w="16" style="background:repeating-linear-gradient(90deg,var(--e4) 0 10px,var(--e5) 10px 16px)"></i></div><div class="gv">약 15~20년?<small>(전망)</small></div></div>
+    </div>
+
+    <h3 style="margin-top:14px">한 사람이 평생 겪는 산업혁명은 몇 번일까?</h3>
+    <div class="life">
+      <div class="axis"><span style="left:0">1760</span><span style="left:33.3%">1870</span><span style="left:63.3%">1969</span><span style="left:75.8%">2011</span><span style="left:81.5%">2030</span><span style="left:100%">2090</span></div>
+      <div class="eraband">
+        <i style="left:0;width:33.3%;background:var(--e1)"></i>
+        <i style="left:33.3%;width:30%;background:var(--e2)"></i>
+        <i style="left:63.3%;width:12.5%;background:var(--e3)"></i>
+        <i style="left:75.8%;width:5.7%;background:var(--e4)"></i>
+        <i style="left:81.5%;width:18.5%;background:repeating-linear-gradient(90deg,var(--e5) 0 8px,transparent 8px 12px)"></i>
+      </div>
+      <div class="lrow"><span class="who">1780년생</span><div class="lt"><i style="left:6.1%;width:24.2%"></i></div><span class="cnt"><b>1번</b> 1차</span></div>
+      <div class="lrow"><span class="who">1900년생</span><div class="lt"><i style="left:42.4%;width:24.2%"></i></div><span class="cnt"><b>2번</b> 2·3차</span></div>
+      <div class="lrow"><span class="who">1975년생<small>부모님</small></span><div class="lt"><i style="left:65.2%;width:24.2%"></i></div><span class="cnt"><b>3번</b> 3·4·5차</span></div>
+      <div class="lrow me"><span class="who">2010년생<small>우리 아이</small></span><div class="lt"><i style="left:75.8%;width:24.2%"></i></div><span class="cnt"><b>3번 이상?</b> 4·5차·그다음</span></div>
+    </div>
+    <p class="caution" style="margin-top:10px">할아버지 세대는 평생 한두 번의 큰 전환을 겪었지만, 우리 아이들은 <b>일하는 동안에만 여러 번</b> 산업의 판이 바뀔 수 있습니다. 그래서 <b>한 번 배운 것으로 끝나지 않는 힘</b>, 다시 배우는 힘이 중요해집니다.</p>
+  </div>
+  <aside class="note">기준 연도: 1차 1760년대, 2차 1870년, 3차 1969년, 4차 2011~2016년, 5차 2030년대(전망). 1→2차와 2→3차는 비슷하지만 3차 이후 간격이 절반 이하로 급격히 줄어든다는 점을 강조. 생애 막대는 80년 기준. "부모님은 이미 세 번째 혁명을 맞고 계십니다"로 공감 유도.</aside>
+</section>
+
+<!-- 2. 1차 -->
+<section class="slide era" data-title="1차 · 기계화" data-accent="#d98a45" style="--c:var(--e1)">
+  <div class="wrap era-grid">
+    <div>
+      <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+        <g class="spin"><circle cx="60" cy="60" r="38" fill="none" stroke="var(--e1)" stroke-width="16" stroke-dasharray="12 9.9"/><circle cx="60" cy="60" r="26" fill="var(--bg2)" stroke="var(--e1)" stroke-width="5"/><circle cx="60" cy="60" r="8" fill="var(--e1)"/></g>
+      </svg>
+      <div class="era-num">1<sup>st</sup></div>
+      <div class="era-years">1760년대 ~ 1840년대 · 영국에서 시작</div>
+      <div class="era-name">기계화 혁명</div>
+      <div class="metaphor serif">"사람과 가축의 근육을<br>증기의 힘이 대신하다"</div>
+      <div class="chips"><span class="chip">석탄</span><span class="chip">증기기관</span><span class="chip">방직기</span><span class="chip">철도</span></div>
+    </div>
+    <div>
+      <div class="tabs">
+        <button class="tab on" data-p="a">무엇이 바뀌었나</button><button class="tab" data-p="b">그 시대 열다섯 살의 하루</button><button class="tab" data-p="c">일자리</button><button class="tab" data-p="d">학교</button>
+      </div>
+      <div class="panel on" data-p="a">
+        <h3>집에서 공장으로, 농촌에서 도시로</h3>
+        <ul>
+          <li>집에서 손으로 짜던 옷감을 <b>공장의 기계</b>가 몇십 배 빠르게 짜기 시작했습니다.</li>
+          <li>일자리를 찾아 사람들이 도시로 몰려들며 <b>도시화</b>가 시작됐습니다.</li>
+          <li>증기기관차가 달리며 하루 걸리던 길이 몇 시간으로 줄었습니다.</li>
+          <li>처음으로 <b>'출근'</b>과 <b>'정해진 근무 시간'</b>이라는 개념이 생겼습니다.</li>
+        </ul>
+      </div>
+      <div class="panel" data-p="b">
+        <p class="diary"><span class="where">1830년 · 영국 맨체스터 · 상상 일기</span>
+        새벽 다섯 시 반, 공장 종소리에 눈을 떴다. 오늘도 방직 공장에서 열두 시간 넘게 끊어진 실을 잇는다. 기계 소리가 너무 커서 옆 사람 말도 들리지 않는다. 글을 읽을 줄 아는 친구는 우리 골목에 두 명뿐이다. 아버지는 "기계가 우리 일을 빼앗았다"고 하시지만, 나는 저 거대한 기계를 직접 고치는 사람이 되고 싶다.</p>
+      </div>
+      <div class="panel" data-p="c">
+        <div class="two">
+          <div class="box gone"><h4>줄어든 일</h4><ul><li>집에서 일하던 수공업 직조공</li><li>마차로 짐을 나르던 운송업</li></ul></div>
+          <div class="box born"><h4>새로 생긴 일</h4><ul><li>기계공·정비공</li><li>철도 기관사·역무원</li><li>공장 감독·회계원</li></ul></div>
+        </div>
+        <p class="caution">1811년 무렵 영국의 숙련 직공들이 기계를 부수며 저항한 <b>러다이트 운동</b>이 일어났습니다. 새 기술 앞의 두려움은 그때도 있었습니다.</p>
+      </div>
+      <div class="panel" data-p="d">
+        <h3>공교육의 씨앗</h3>
+        <p>공장과 사무실은 <b>글을 읽고 셈을 할 줄 아는 사람</b>을 필요로 했습니다. 이 요구가 모든 아이에게 기초 교육을 하자는 흐름으로 이어졌고, 영국은 1870년 초등교육법으로 국가 차원의 초등교육 체계를 만들었습니다.</p>
+        <p style="margin-top:10px"><b>이 시대 학교의 목표:</b> 읽고, 쓰고, 셈하는 노동자</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap events">
+    <div class="ev"><b>1769</b><span>와트, 증기기관 개량 특허</span></div>
+    <div class="ev"><b>1780년대</b><span>동력 방직기 등장</span></div>
+    <div class="ev"><b>1811</b><span>러다이트 운동</span></div>
+    <div class="ev"><b>1825</b><span>첫 공공 증기철도 개통</span></div>
+  </div>
+  <aside class="note">핵심 메시지: 기술은 일을 '없애기'보다 '옮겼다'. 러다이트 이야기는 지금 AI에 대한 불안과 겹쳐 보여 주면 좋습니다.</aside>
+</section>
+
+<!-- 3. 2차 -->
+<section class="slide era" data-title="2차 · 대량생산" data-accent="#f2c230" style="--c:var(--e2)">
+  <div class="wrap era-grid">
+    <div>
+      <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="60" cy="60" r="52" fill="none" stroke="var(--e2)" stroke-width="3" opacity=".35"/>
+        <polygon class="flash" points="66,10 30,66 56,66 48,110 90,48 63,48 74,10" fill="var(--e2)"/>
+      </svg>
+      <div class="era-num">2<sup>nd</sup></div>
+      <div class="era-years">1870년대 ~ 1914년 무렵 · 미국·독일 중심</div>
+      <div class="era-name">대량생산 혁명</div>
+      <div class="metaphor serif">"같은 것을, 많이, 싸게 —<br>전기가 공장의 속도를 바꾸다"</div>
+      <div class="chips"><span class="chip">전기</span><span class="chip">석유</span><span class="chip">컨베이어 벨트</span><span class="chip">자동차</span></div>
+    </div>
+    <div>
+      <div class="tabs">
+        <button class="tab on" data-p="a">무엇이 바뀌었나</button><button class="tab" data-p="b">그 시대 열다섯 살의 하루</button><button class="tab" data-p="c">일자리</button><button class="tab" data-p="d">학교</button>
+      </div>
+      <div class="panel on" data-p="a">
+        <h3>한 사람이 한 동작만 반복하는 공장</h3>
+        <ul>
+          <li>전기가 들어오며 <b>밤에도 공장이 돌아가고</b>, 전구가 집집마다 켜졌습니다.</li>
+          <li>포드는 1913년 <b>움직이는 조립 라인</b>을 도입해 자동차 한 대 조립 시간을 크게 줄였습니다.</li>
+          <li>물건값이 싸지며 노동자도 자동차를 사는 <b>대중 소비 사회</b>가 열렸습니다.</li>
+          <li>전화와 전신으로 먼 곳의 소식이 순식간에 오가게 되었습니다.</li>
+        </ul>
+      </div>
+      <div class="panel" data-p="b">
+        <p class="diary"><span class="where">1915년 · 미국 디트로이트 · 상상 일기</span>
+        전차를 타고 자동차 공장에 간다. 내 자리에서 하는 일은 바퀴에 볼트 네 개를 조이는 것, 그것뿐이다. 컨베이어가 멈추지 않으니 화장실도 마음대로 못 간다. 그래도 저녁엔 전등 아래에서 야간 학교 수업을 듣는다. 엄마는 우리 동네 가로등 켜는 아저씨가 일을 그만두셨다고 했다. 이제 가로등은 전기로 저절로 켜진다.</p>
+      </div>
+      <div class="panel" data-p="c">
+        <div class="two">
+          <div class="box gone"><h4>줄어든 일</h4><ul><li>가스 가로등 점등원</li><li>마부·마차 제작공</li><li>얼음 배달부</li></ul></div>
+          <div class="box born"><h4>새로 생긴 일</h4><ul><li>전기 기술자</li><li>자동차 정비사·운전기사</li><li>타자수·사무직·관리자</li></ul></div>
+        </div>
+        <p class="caution">마부는 사라졌지만 운전기사, 주유소 직원, 도로 건설 노동자가 훨씬 많이 생겼습니다.</p>
+      </div>
+      <div class="panel" data-p="d">
+        <h3>우리가 아는 '학교의 모습'이 굳어진 때</h3>
+        <p>같은 나이끼리 한 반, 종이 울리면 이동, 모두 같은 시험. 흔히 <b>'공장형 학교'</b>라 부르는 모습이 이 시기에 널리 자리 잡았습니다. 표준화된 공장에 맞는 <b>규칙을 잘 지키는 성실한 인재</b>가 필요했기 때문입니다.</p>
+        <p style="margin-top:10px"><b>이 시대 학교의 목표:</b> 정해진 일을 정확히 해내는 사람</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap events">
+    <div class="ev"><b>1876</b><span>벨, 전화 특허</span></div>
+    <div class="ev"><b>1879</b><span>에디슨, 실용 전구</span></div>
+    <div class="ev"><b>1886</b><span>벤츠, 가솔린 자동차</span></div>
+    <div class="ev"><b>1913</b><span>포드, 이동식 조립 라인</span></div>
+  </div>
+  <aside class="note">'공장형 학교' 이야기 → 지금 고교학점제로 시간표를 학생이 직접 짜는 것이 얼마나 큰 변화인지 예고만 하고 넘어갑니다.</aside>
+</section>
+
+<!-- 4. 3차 -->
+<section class="slide era" data-title="3차 · 정보화" data-accent="#36c2d6" style="--c:var(--e3)">
+  <div class="wrap era-grid">
+    <div>
+      <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+        <g stroke="var(--e3)" stroke-width="5" stroke-linecap="round">
+          <line x1="40" y1="14" x2="40" y2="28"/><line x1="60" y1="14" x2="60" y2="28"/><line x1="80" y1="14" x2="80" y2="28"/>
+          <line x1="40" y1="92" x2="40" y2="106"/><line x1="60" y1="92" x2="60" y2="106"/><line x1="80" y1="92" x2="80" y2="106"/>
+          <line x1="14" y1="40" x2="28" y2="40"/><line x1="14" y1="60" x2="28" y2="60"/><line x1="14" y1="80" x2="28" y2="80"/>
+          <line x1="92" y1="40" x2="106" y2="40"/><line x1="92" y1="60" x2="106" y2="60"/><line x1="92" y1="80" x2="106" y2="80"/>
+        </g>
+        <rect x="28" y="28" width="64" height="64" rx="10" fill="var(--bg2)" stroke="var(--e3)" stroke-width="5"/>
+        <text x="60" y="68" text-anchor="middle" font-size="22" font-weight="900" fill="var(--e3)" class="flash">0101</text>
+      </svg>
+      <div class="era-num">3<sup>rd</sup></div>
+      <div class="era-years">1969년 무렵 ~ 2000년대 · 부모님 세대의 시대</div>
+      <div class="era-name">디지털·정보화 혁명</div>
+      <div class="metaphor serif">"계산과 기억을 컴퓨터가 맡고,<br>정보가 전 세계로 흐르다"</div>
+      <div class="chips"><span class="chip">반도체</span><span class="chip">컴퓨터</span><span class="chip">인터넷</span><span class="chip">자동화</span></div>
+    </div>
+    <div>
+      <div class="tabs">
+        <button class="tab on" data-p="a">무엇이 바뀌었나</button><button class="tab" data-p="b">그 시대 열다섯 살의 하루</button><button class="tab" data-p="c">일자리</button><button class="tab" data-p="d">학교</button>
+      </div>
+      <div class="panel on" data-p="a">
+        <h3>원자에서 비트로</h3>
+        <ul>
+          <li>공장에 <b>프로그램으로 움직이는 기계</b>가 들어와 생산이 자동화되었습니다.</li>
+          <li>개인용 컴퓨터가 사무실과 집으로 들어왔습니다.</li>
+          <li>인터넷이 열리며 <b>정보를 가진 사람</b>보다 <b>정보를 찾는 사람</b>이 중요해졌습니다.</li>
+          <li>한국은 이 시기 반도체·IT 강국으로 빠르게 도약했습니다.</li>
+        </ul>
+      </div>
+      <div class="panel" data-p="b">
+        <p class="diary"><span class="where">1995년 · 부산 · 바로 부모님의 열다섯 살</span>
+        학교 끝나고 공중전화로 달려가 삐삐 음성 메시지를 확인했다. 집에 와서 컴퓨터를 켜고 전화선 모뎀이 "삐-이익" 소리를 내길 기다렸다가 PC통신에 접속한다. 엄마가 전화를 써야 한다며 끊으라고 소리치신다. 워크맨에 카세트테이프를 넣고 영어 듣기를 하다가, 결국 좋아하는 노래를 듣는다. 컴퓨터실의 컴퓨터는 열 명이 한 대씩 돌아가며 쓴다.</p>
+      </div>
+      <div class="panel" data-p="c">
+        <div class="two">
+          <div class="box gone"><h4>줄어든 일</h4><ul><li>전화 교환원</li><li>타자수·식자공</li><li>필름 현상소</li></ul></div>
+          <div class="box born"><h4>새로 생긴 일</h4><ul><li>프로그래머·웹디자이너</li><li>게임 개발자</li><li>네트워크·보안 엔지니어</li></ul></div>
+        </div>
+        <p class="caution">부모님이 학생일 때 '웹디자이너'라는 직업은 진로 책에 거의 없었습니다. 지금 아이들이 갖게 될 직업도 아직 이름이 없을 수 있습니다.</p>
+      </div>
+      <div class="panel" data-p="d">
+        <h3>"많이 아는 사람"의 시대</h3>
+        <p>정보가 늘어나며 지식을 <b>많이, 정확히 기억하는 능력</b>이 경쟁력이었습니다. 학교에는 컴퓨터실이 생기고 정보 교과가 들어왔으며, 수능 체제가 시작되었습니다(1994학년도).</p>
+        <p style="margin-top:10px"><b>이 시대 학교의 목표:</b> 많이 알고, 빨리 푸는 사람</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap events">
+    <div class="ev"><b>1969</b><span>공장 자동화 제어기·아르파넷 등장</span></div>
+    <div class="ev"><b>1971</b><span>마이크로프로세서 탄생</span></div>
+    <div class="ev"><b>1991</b><span>월드와이드웹 공개</span></div>
+    <div class="ev"><b>1994</b><span>국내 인터넷 상용 서비스</span></div>
+    <div class="ev"><b>2007</b><span>스마트폰 시대의 시작</span></div>
+  </div>
+  <aside class="note">가장 공감을 얻는 장면. "삐삐 쓰셨던 분?" 손들기 → "그 시절 부모님이 상상 못 한 지금처럼, 아이들의 미래도 우리 상상 밖에 있다."</aside>
+</section>
+
+<!-- 5. 4차 -->
+<section class="slide era" data-title="4차 · 지능화" data-accent="#9b74f7" style="--c:var(--e4)">
+  <div class="wrap era-grid">
+    <div>
+      <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+        <g stroke="var(--e4)" stroke-width="2.5" opacity=".7">
+          <line x1="20" y1="30" x2="60" y2="20"/><line x1="20" y1="30" x2="60" y2="60"/><line x1="20" y1="90" x2="60" y2="60"/><line x1="20" y1="90" x2="60" y2="100"/>
+          <line x1="20" y1="30" x2="60" y2="100"/><line x1="20" y1="90" x2="60" y2="20"/>
+          <line x1="60" y1="20" x2="100" y2="60"/><line x1="60" y1="60" x2="100" y2="60"/><line x1="60" y1="100" x2="100" y2="60"/>
+        </g>
+        <g fill="var(--e4)"><circle cx="20" cy="30" r="8"/><circle cx="20" cy="90" r="8"/><circle cx="60" cy="20" r="8"/><circle cx="60" cy="60" r="8"/><circle cx="60" cy="100" r="8"/></g>
+        <circle class="pulse" cx="100" cy="60" r="12" fill="var(--e4)"/>
+      </svg>
+      <div class="era-num">4<sup>th</sup></div>
+      <div class="era-years">2010년대 ~ 현재 · 우리 아이들이 자라는 시대</div>
+      <div class="era-name">지능화·초연결 혁명</div>
+      <div class="metaphor serif">"기계가 스스로 배우고<br>판단하기 시작하다"</div>
+      <div class="chips"><span class="chip">인공지능</span><span class="chip">빅데이터</span><span class="chip">사물인터넷</span><span class="chip">로봇</span><span class="chip">바이오</span></div>
+    </div>
+    <div>
+      <div class="tabs">
+        <button class="tab on" data-p="a">무엇이 바뀌었나</button><button class="tab" data-p="b">지금 열다섯 살의 하루</button><button class="tab" data-p="c">일자리</button><button class="tab" data-p="d">학교</button>
+      </div>
+      <div class="panel on" data-p="a">
+        <h3>모든 것이 연결되고, 기계가 판단한다</h3>
+        <ul>
+          <li>2016년 다보스 세계경제포럼이 <b>'4차 산업혁명'</b>을 주제로 내걸며 이 말이 널리 퍼졌습니다.</li>
+          <li>같은 해 알파고가 이세돌 9단을 이기며, 한국 사회는 AI를 실감했습니다.</li>
+          <li>생성형 AI가 글을 쓰고, 그림을 그리고, 코드를 짜는 시대가 되었습니다.</li>
+          <li>3차가 <b>정보의 연결</b>이었다면 4차는 <b>판단의 자동화</b>입니다.</li>
+        </ul>
+      </div>
+      <div class="panel" data-p="b">
+        <p class="diary"><span class="where">2026년 · 부산 · 지금 우리 아이</span>
+        스마트폰이 오늘 수행평가 일정을 알려 준다. 모르는 개념은 AI에게 먼저 물어보는데, 선생님은 "AI 답이 맞는지 근거를 찾아 확인하라"고 하신다. 다음 학기 시간표는 내가 듣고 싶은 과목으로 직접 신청해야 한다. 진로를 아직 정하지 못해 과목 고르기가 제일 어렵다. 동영상 편집으로 탐구 발표 자료를 만드는 건 어렵지 않다.</p>
+      </div>
+      <div class="panel" data-p="c">
+        <div class="two">
+          <div class="box gone"><h4>크게 바뀌는 일</h4><ul><li>단순 번역·문서 정리</li><li>정형화된 상담·안내</li><li>반복적인 사무·계산</li></ul></div>
+          <div class="box born"><h4>새로 생긴 일</h4><ul><li>데이터 과학자·AI 엔지니어</li><li>콘텐츠 크리에이터</li><li>드론·로봇 운용 전문가</li></ul></div>
+        </div>
+        <p class="caution">일이 통째로 사라지기보다 <b>'AI와 함께 일하는 방식'</b>으로 바뀌는 경우가 많습니다. 같은 직업 안에서도 하는 일이 달라집니다.</p>
+      </div>
+      <div class="panel" data-p="d">
+        <h3>"내가 설계하는 배움"으로</h3>
+        <ul>
+          <li><b>고교학점제</b>(2025년 고1부터 전면 시행): 학생이 진로에 맞춰 과목을 선택합니다.</li>
+          <li><b>2028학년도 대입 개편</b>: 내신 5등급 체제, 선택과목 없는 통합형 수능.</li>
+          <li>과목 선택 자체가 곧 <b>진로 설계</b>이자 대학이 보는 <b>학업 역량의 증거</b>가 됩니다.</li>
+        </ul>
+        <p style="margin-top:10px"><b>이 시대 학교의 목표:</b> 스스로 문제를 찾고 해결하는 사람</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap events">
+    <div class="ev"><b>2011</b><span>독일 '인더스트리 4.0' 발표</span></div>
+    <div class="ev"><b>2016</b><span>다보스 포럼·알파고 대국</span></div>
+    <div class="ev"><b>2019</b><span>한국, 5G 상용화</span></div>
+    <div class="ev"><b>2022</b><span>생성형 AI 대중화</span></div>
+    <div class="ev"><b>2025</b><span>고교학점제 전면 시행</span></div>
+  </div>
+  <aside class="note">여기서 학교 이야기로 자연스럽게 연결: 우리 학교 수강신청, 2028 대입 체제. 자세한 입시 내용은 별도 설명회로 안내.</aside>
+</section>
+
+<!-- 6. 5차 -->
+<section class="slide era" data-title="5차 · 인간 중심 (전망)" data-accent="#3fcf95" style="--c:var(--e5)">
+  <div class="wrap era-grid">
+    <div>
+      <svg class="icon" viewBox="0 0 120 120" aria-hidden="true">
+        <circle cx="45" cy="60" r="30" fill="none" stroke="var(--e5)" stroke-width="5"/>
+        <circle cx="75" cy="60" r="30" fill="none" stroke="var(--e5)" stroke-width="5" stroke-dasharray="7 5"/>
+        <path class="pulse" d="M60 72 C48 62 50 50 60 55 C70 50 72 62 60 72Z" fill="var(--e5)"/>
+        <text x="30" y="104" font-size="11" fill="var(--sub)">사람</text><text x="78" y="104" font-size="11" fill="var(--sub)">기계</text>
+      </svg>
+      <div class="era-num">5<sup>th</sup></div>
+      <div class="era-years">2030년대 ~ · 우리 아이들이 일할 시대</div>
+      <div class="era-name">인간 중심 혁명 <span class="badge">전망</span></div>
+      <div class="metaphor serif">"기술이 사람과 지구를 위해<br>일하도록 방향을 묻다"</div>
+      <div class="chips"><span class="chip">인간-AI 협업</span><span class="chip">협동로봇</span><span class="chip">지속가능성</span><span class="chip">맞춤형</span><span class="chip">회복탄력성</span></div>
+    </div>
+    <div>
+      <div class="tabs">
+        <button class="tab on" data-p="a">무엇이 달라질까</button><button class="tab" data-p="b">2040년, 서른 살의 하루</button><button class="tab" data-p="c">일자리</button><button class="tab" data-p="d">배움</button>
+      </div>
+      <div class="panel on" data-p="a">
+        <h3>"얼마나 똑똑한가"에서 "누구를 위한 기술인가"로</h3>
+        <ul>
+          <li>유럽연합 집행위원회는 2021년 <b>'인더스트리 5.0'</b>을 제시하며 세 가지 방향을 강조했습니다: <b>인간 중심 · 지속가능성 · 회복탄력성</b>.</li>
+          <li>일본은 이에 앞서 기술로 사회 문제를 푸는 <b>'Society 5.0'</b>을 국가 비전으로 내세웠습니다.</li>
+          <li>로봇은 사람을 <b>대체</b>하기보다 사람 곁에서 <b>협업</b>하고, 생산은 대량보다 <b>개인 맞춤</b>으로.</li>
+          <li>기후 위기 속에서 탄소중립·자원 순환이 산업의 기본 조건이 됩니다.</li>
+        </ul>
+        <p class="caution">5차 산업혁명은 아직 정의가 확정되지 않은 <b>진행 중인 논의</b>입니다. 여기서는 많이 거론되는 방향을 소개합니다.</p>
+      </div>
+      <div class="panel" data-p="b">
+        <p class="diary"><span class="where">2040년 · 어딘가 · 상상해 본 우리 아이의 하루</span>
+        오전 회의에서 AI 동료가 밤새 정리한 자료를 먼저 띄운다. 숫자는 AI가 맞추지만, 고객이 진짜 원하는 게 무엇인지 묻고 설득하는 건 내 몫이다. 위험한 현장 작업은 협동로봇이 맡고, 나는 로봇에게 일을 가르치고 결과를 책임진다. 오늘은 일주일에 하루 있는 '배우는 날'. 고등학교 때 처음 해 본 탐구 습관이 지금도 나를 버티게 한다.</p>
+      </div>
+      <div class="panel" data-p="c">
+        <h3>생겨날 수 있는 일 (예시)</h3>
+        <div class="two">
+          <ul><li>인간-로봇 협업 설계자</li><li>AI 윤리·신뢰 관리자</li><li>탄소·자원 순환 관리자</li></ul>
+          <ul><li>개인 맞춤 의료·건강 코디네이터</li><li>기후 적응 도시 설계자</li><li>평생학습 설계 코치</li></ul>
+        </div>
+        <p class="caution">구체적인 이름보다 중요한 점: <b>기술 + 사람에 대한 이해</b>를 함께 가진 사람이 필요해집니다.</p>
+      </div>
+      <div class="panel" data-p="d">
+        <h3>평생 배우는 사람의 시대</h3>
+        <ul>
+          <li>한 번 배운 지식으로 평생 일하기 어렵습니다. <b>다시 배우는 힘</b>이 핵심입니다.</li>
+          <li>정답을 맞히는 능력보다 <b>좋은 질문을 던지는 능력</b>이 중요해집니다.</li>
+          <li>학교에서의 탐구 경험이 곧 <b>평생 학습 습관의 출발점</b>입니다.</li>
+        </ul>
+        <p style="margin-top:10px"><b>다음 시대가 원하는 사람:</b> 질문하고, 공감하고, 협업하는 사람</p>
+      </div>
+    </div>
+  </div>
+  <div class="wrap events">
+    <div class="ev"><b>2016</b><span>일본 'Society 5.0' 제시</span></div>
+    <div class="ev"><b>2021</b><span>EU '인더스트리 5.0' 보고서</span></div>
+    <div class="ev"><b>2030년대</b><span>협동로봇·피지컬 AI 확산 전망</span></div>
+    <div class="ev"><b>2040</b><span>지금 고1이 서른 살 무렵</span></div>
+  </div>
+  <aside class="note">'전망'임을 분명히. 불안을 키우기보다 "기술이 강해질수록 사람다운 능력의 값이 오른다"는 희망적 메시지로.</aside>
+</section>
+
+<!-- 7. 비교표 -->
+<section class="slide" data-title="한 장 비교" data-accent="#36c2d6">
+  <div class="wrap">
+    <span class="kicker">COMPARE</span>
+    <h2>다섯 번의 혁명, 한 장으로</h2>
+    <p>표의 마지막 줄을 주목해 주세요. 학교가 길러 내려는 사람이 시대마다 달라졌습니다.</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead><tr>
+          <th style="background:#2a3350;color:var(--ink)">구분</th>
+          <th style="background:var(--e1)">1차</th><th style="background:var(--e2)">2차</th><th style="background:var(--e3)">3차</th><th style="background:var(--e4)">4차</th><th style="background:var(--e5)">5차 (전망)</th>
+        </tr></thead>
+        <tbody>
+          <tr><th>시기</th><td>1760년대~</td><td>1870년대~</td><td>1969년~</td><td>2010년대~</td><td>2030년대~</td></tr>
+          <tr><th>핵심 동력</th><td>석탄·증기</td><td>전기·석유</td><td>반도체·인터넷</td><td>데이터·AI</td><td>AI + 사람 + 청정에너지</td></tr>
+          <tr><th>상징 장면</th><td>방직 공장, 기차</td><td>컨베이어 벨트, 전구</td><td>PC, 인터넷</td><td>알파고, 생성형 AI</td><td>협동로봇, 맞춤 생산</td></tr>
+          <tr><th>한 단어</th><td>기계화</td><td>대량생산</td><td>정보화</td><td>지능화</td><td>인간 중심</td></tr>
+          <tr><th>기계가 대신한 것</th><td>근육</td><td>속도·반복</td><td>계산·기억</td><td>판단·예측</td><td>(사람과 협업)</td></tr>
+          <tr class="hl"><th>학교가 기른 사람</th><td>읽고 셈하는 노동자</td><td>규칙을 지키는 성실한 사람</td><td>많이 아는 사람</td><td>문제를 해결하는 사람</td><td>질문하고 공감하는 사람</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+  <aside class="note">"기계가 대신한 것" 줄을 손으로 짚으며 설명: 근육 → 속도 → 계산 → 판단. 그다음 남는 것은 '의미, 관계, 질문'.</aside>
+</section>
+
+<!-- 8. 패턴 -->
+<section class="slide" data-title="세 가지 패턴" data-accent="#36c2d6">
+  <div class="wrap">
+    <span class="kicker">PATTERNS</span>
+    <h2>250년이 알려 주는 세 가지 패턴</h2>
+    <div class="pat">
+      <div class="card">
+        <div class="n">01</div>
+        <h3>변화는 점점 빨라진다</h3>
+        <p>새 기술이 사용자 5천만 명에 닿기까지 걸린 시간 (흔히 인용되는 추정치)</p>
+        <div class="bars" id="bars">
+          <div class="bar"><label>전화</label><i data-w="100"></i><em>약 75년</em></div>
+          <div class="bar"><label>라디오</label><i data-w="51"></i><em>약 38년</em></div>
+          <div class="bar"><label>TV</label><i data-w="17"></i><em>약 13년</em></div>
+          <div class="bar"><label>인터넷</label><i data-w="6"></i><em>약 4년</em></div>
+        </div>
+        <p style="font-size:14px;margin-top:8px">생성형 AI는 1억 명에 닿는 데 두어 달이 걸렸다고 보도되었습니다.</p>
+      </div>
+      <div class="card">
+        <div class="n">02</div>
+        <h3>일은 사라지기보다 '모양'을 바꾼다</h3>
+        <p>이동하는 일의 변천사</p>
+        <div class="chain"><span>마부</span><i>→</i><span>운전기사</span><i>→</i><span>자율주행 관제</span><i>→</i><span>?</span></div>
+        <p style="margin-top:12px">계산하는 일의 변천사</p>
+        <div class="chain"><span>주판</span><i>→</i><span>계산기</span><i>→</i><span>엑셀</span><i>→</i><span>AI 분석</span></div>
+        <p style="margin-top:12px;font-size:15px">살아남은 사람은 <b>새 도구를 먼저 배운 사람</b>이었습니다.</p>
+      </div>
+      <div class="card">
+        <div class="n">03</div>
+        <h3>학교는 늘 시대를 따라 바뀌었다</h3>
+        <p>공장이 원하면 성실함을, 정보 사회가 원하면 지식을 길렀습니다.</p>
+        <p style="margin-top:12px">그리고 <b>지금, 학교가 바뀌는 중</b>입니다. 고교학점제와 2028 대입 개편은 "무엇을 아는가"보다 <b>"무엇을 선택하고 어떻게 탐구했는가"</b>를 묻습니다.</p>
+      </div>
+    </div>
+  </div>
+  <aside class="note">수치는 대중적으로 많이 인용되는 대략치이므로 '추정'임을 함께 말해 줍니다. 핵심은 변화 속도의 체감.</aside>
+</section>
+
+<!-- 9. 학부모 -->
+<section class="slide" data-title="부모님께" data-accent="#3fcf95">
+  <div class="wrap">
+    <span class="kicker">FOR PARENTS</span>
+    <h2>다음 시대를 살 아이에게 필요한 다섯 가지 힘</h2>
+    <p>카드를 눌러 뒤집어 보세요.</p>
+    <div class="powers">
+      <div class="power"><div class="power-in"><div class="face front"><div class="em">❓</div><b>질문하는 힘</b><small>눌러서 보기</small></div><div class="face back"><p>AI는 답을 잘 줍니다. 그래서 <b>무엇을 물을지</b> 아는 사람이 앞서갑니다. "왜?"라는 질문을 칭찬해 주세요.</p></div></div></div>
+      <div class="power"><div class="power-in"><div class="face front"><div class="em">🤝</div><b>AI와 협업하는 힘</b><small>눌러서 보기</small></div><div class="face back"><p>AI를 금지하기보다 <b>도구로 쓰되 판단은 내가</b> 하도록. 답의 근거를 확인하는 습관이 핵심입니다.</p></div></div></div>
+      <div class="power"><div class="power-in"><div class="face front"><div class="em">💬</div><b>공감·소통의 힘</b><small>눌러서 보기</small></div><div class="face back"><p>기계가 대신하기 가장 어려운 영역입니다. 상대의 마음을 읽고 함께 일하는 경험이 가장 오래 남는 경쟁력입니다.</p></div></div></div>
+      <div class="power"><div class="power-in"><div class="face front"><div class="em">🌱</div><b>다시 일어서는 힘</b><small>눌러서 보기</small></div><div class="face back"><p>변화가 잦을수록 실패도 잦습니다. 결과보다 <b>과정을 인정</b>받은 아이가 다시 도전합니다.</p></div></div></div>
+      <div class="power"><div class="power-in"><div class="face front"><div class="em">📚</div><b>평생 배우는 힘</b><small>눌러서 보기</small></div><div class="face back"><p>지금 배우는 지식보다 <b>배우는 방법</b>이 더 오래 갑니다. 스스로 탐구해 본 경험이 그 출발입니다.</p></div></div></div>
+    </div>
+    <div class="home">
+      <div class="card"><h4>저녁 식탁에서</h4><p>"오늘 뭐 배웠어?" 대신 <b>"오늘 궁금했던 거 있었어?"</b></p></div>
+      <div class="card"><h4>AI는 함께</h4><p>아이와 AI에게 같은 질문을 해 보고, <b>틀린 곳을 같이 찾아보기</b></p></div>
+      <div class="card"><h4>과목 선택은 대화로</h4><p>수강신청을 <b>"너는 어떤 문제를 풀고 싶어?"</b>라는 진로 대화의 기회로</p></div>
+      <div class="card"><h4>진로는 가설로</h4><p>지금 정한 꿈이 바뀌어도 괜찮다고. <b>바뀌는 과정이 곧 탐색</b>입니다</p></div>
+    </div>
+  </div>
+  <aside class="note">카드는 하나씩 뒤집으며 설명. 마지막 '진로는 가설로'는 진로를 아직 못 정한 자녀를 둔 부모님께 특히 강조.</aside>
+</section>
+
+<!-- 10. 마무리 -->
+<section class="slide" data-title="마무리" data-accent="#36c2d6">
+  <div class="wrap">
+    <span class="kicker">TONIGHT</span>
+    <h2 class="serif">오늘 저녁, 아이에게 건넬 세 가지 질문</h2>
+    <div class="qs">
+      <div class="q"><div class="n">1</div><p>"AI가 아무리 발전해도 <b>네가 직접 하고 싶은 일</b>은 뭐야?"</p></div>
+      <div class="q"><div class="n">2</div><p>"요즘 <b>시간 가는 줄 모르고</b> 빠져드는 게 있어?"</p></div>
+      <div class="q"><div class="n">3</div><p>"10년 뒤에 <b>누구를 돕는 사람</b>이 되어 있으면 좋겠어?"</p></div>
+    </div>
+    <p class="lead serif">기계가 근육을, 속도를, 계산을, 판단을 가져갔습니다.<br>그래도 <b>질문하고, 공감하고, 의미를 만드는 일</b>은 여전히 사람의 몫입니다.</p>
+    <p class="sign">성도고등학교 진로진학상담부 · 감사합니다</p>
+  </div>
+  <aside class="note">질의응답으로 넘어가기 전, 세 질문을 휴대폰으로 찍어 가시도록 안내합니다.</aside>
+</section>
+
+</div>
+
+<nav class="nav" aria-label="슬라이드 이동">
+  <div class="track" id="track"></div>
+  <div class="ctrl">
+    <span id="count">1 / 11</span>
+    <div class="btns">
+      <button id="bPrev" aria-label="이전">◀ 이전</button>
+      <button id="bNext" aria-label="다음">다음 ▶</button>
+      <button id="bNote">메모 N</button>
+      <button id="bFull">전체화면 F</button>
+    </div>
+  </div>
+</nav>
+
+<script>
+(function(){
+  const slides=[...document.querySelectorAll('.slide')];
+  const track=document.getElementById('track');
+  const count=document.getElementById('count');
+  let cur=0;
+
+  slides.forEach((s,i)=>{
+    const b=document.createElement('button');
+    b.textContent=s.dataset.title; b.title=s.dataset.title;
+    b.onclick=()=>go(i); track.appendChild(b);
+  });
+  const dots=[...track.children];
+
+  function go(i){
+    if(i<0||i>=slides.length) return;
+    cur=i;
+    slides.forEach((s,k)=>{s.classList.toggle('active',k===i);s.classList.toggle('prev',k<i);});
+    dots.forEach((d,k)=>{d.classList.toggle('on',k===i);d.classList.toggle('done',k<i);});
+    count.textContent=(i+1)+' / '+slides.length;
+    document.documentElement.style.setProperty('--accent',slides[i].dataset.accent||'#36c2d6');
+    slides[i].scrollTop=0;
+    // 패턴 슬라이드 막대 애니메이션
+    document.querySelectorAll('#bars i, .gt i').forEach(el=>{el.style.width= slides[i].contains(el)? el.dataset.w+'%':'0';});
+    try{history.replaceState(null,'','#'+(i+1));}catch(e){}
+  }
+
+  document.getElementById('bPrev').onclick=()=>go(cur-1);
+  document.getElementById('bNext').onclick=()=>go(cur+1);
+  document.getElementById('bNote').onclick=()=>document.body.classList.toggle('notes');
+  document.getElementById('bFull').onclick=toggleFull;
+  function toggleFull(){
+    if(!document.fullscreenElement){document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen();}
+    else{document.exitFullscreen&&document.exitFullscreen();}
+  }
+
+  document.addEventListener('keydown',e=>{
+    if(e.target.tagName==='INPUT') { if(e.key==='Escape') e.target.blur(); else return; }
+    const k=e.key;
+    if(k==='ArrowRight'||k==='PageDown'||k===' '){e.preventDefault();go(cur+1);}
+    else if(k==='ArrowLeft'||k==='PageUp'){e.preventDefault();go(cur-1);}
+    else if(k==='Home') go(0);
+    else if(k==='End') go(slides.length-1);
+    else if(k==='f'||k==='F'||k==='ㄹ') toggleFull();
+    else if(k==='n'||k==='N'||k==='ㅜ') document.body.classList.toggle('notes');
+    else if(/^[1-4]$/.test(k) && slides[cur].classList.contains('era')){
+      const t=slides[cur].querySelectorAll('.tab')[+k-1]; if(t) t.click();
+    }
+  });
+
+  // 스와이프
+  let sx=null;
+  document.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+  document.addEventListener('touchend',e=>{
+    if(sx===null) return; const dx=e.changedTouches[0].clientX-sx;
+    if(Math.abs(dx)>70 && !e.target.closest('input,.tbl-wrap,.events')) go(cur+(dx<0?1:-1));
+    sx=null;
+  });
+
+  // 탭
+  document.querySelectorAll('.era').forEach(s=>{
+    const tabs=s.querySelectorAll('.tab'), panels=s.querySelectorAll('.panel');
+    tabs.forEach(t=>t.onclick=()=>{
+      tabs.forEach(x=>x.classList.toggle('on',x===t));
+      panels.forEach(p=>p.classList.toggle('on',p.dataset.p===t.dataset.p));
+    });
+  });
+
+  // 타임라인 노드
+  document.querySelectorAll('.node').forEach(n=>n.onclick=()=>go(+n.dataset.go));
+
+  // 카드 뒤집기
+  document.querySelectorAll('.power').forEach(p=>p.onclick=()=>p.classList.toggle('flip'));
+
+  // 시간 여행 막대
+  const eras=[
+    {from:1760,to:1869,name:'1차 산업혁명 · 기계화',c:'#d98a45'},
+    {from:1870,to:1968,name:'2차 산업혁명 · 대량생산',c:'#f2c230'},
+    {from:1969,to:2010,name:'3차 산업혁명 · 정보화',c:'#36c2d6'},
+    {from:2011,to:2029,name:'4차 산업혁명 · 지능화',c:'#9b74f7'},
+    {from:2030,to:2050,name:'5차 산업혁명 · 인간 중심 (전망)',c:'#3fcf95'}
+  ];
+  const events=[
+    [1760,'영국에서 산업혁명이 서서히 시작되다'],
+    [1769,'와트, 증기기관 개량 특허'],
+    [1785,'동력 방직기 등장, 공장의 시대'],
+    [1811,'러다이트 운동 — 기계에 대한 두려움'],
+    [1825,'첫 공공 증기철도 개통'],
+    [1870,'영국 초등교육법 — 모두를 위한 학교의 씨앗'],
+    [1876,'전화 특허'],
+    [1879,'실용 전구 — 밤이 밝아지다'],
+    [1886,'가솔린 자동차 등장'],
+    [1913,'포드, 이동식 조립 라인'],
+    [1946,'초기 전자식 컴퓨터 등장'],
+    [1969,'공장 자동화 제어기와 아르파넷 등장'],
+    [1971,'마이크로프로세서 탄생'],
+    [1981,'개인용 컴퓨터(PC) 대중화 시작'],
+    [1990,'부모님 세대의 학창 시절 — 삐삐와 PC통신','부모님 열다섯 살 무렵'],
+    [1994,'국내 인터넷 상용 서비스 시작 · 수능 시작'],
+    [2007,'스마트폰 시대의 시작'],
+    [2011,'우리 아이들(현재 고1)이 태어날 무렵','독일 인더스트리 4.0 발표'],
+    [2016,'다보스 포럼 4차 산업혁명 · 알파고 대국'],
+    [2019,'한국, 5G 상용화'],
+    [2022,'생성형 AI 대중화'],
+    [2025,'고교학점제 전면 시행'],
+    [2026,'지금, 이 설명회','우리 아이는 고등학생'],
+    [2028,'2028학년도 새 대입 체제 시행'],
+    [2030,'인간-AI 협업, 협동로봇 확산 전망','여기부터는 전망입니다'],
+    [2040,'지금 고1이 서른 살 무렵 — 5차 산업혁명 한복판?','상상해 볼 미래'],
+    [2050,'탄소중립 목표의 해','우리 아이는 마흔 살 무렵']
+  ];
+  const r=document.getElementById('tmRange'),Y=document.getElementById('tmYear'),
+        E=document.getElementById('tmEra'),V=document.getElementById('tmEv');
+  function upd(){
+    const y=+r.value; Y.textContent=y;
+    const era=eras.find(a=>y>=a.from&&y<=a.to)||eras[0];
+    E.textContent=era.name; E.style.background=era.c; E.style.color='#111';
+    Y.style.color=era.c; r.style.accentColor=era.c;
+    let ev=null; for(const e of events){ if(e[0]<=y) ev=e; }
+    V.innerHTML= ev ? '<b>'+ev[0]+'</b> · '+ev[1]+(ev[2]?'<small>'+ev[2]+'</small>':'') : '';
+  }
+  r.addEventListener('input',upd); upd();
+
+  // 시작 슬라이드
+  const h=parseInt(location.hash.slice(1),10);
+  go(h>=1&&h<=slides.length? h-1 : 0);
+})();
+</script>
+</body>
+</html>
